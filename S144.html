@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#S144 自律型タスク遂行AIエージェント</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: 1em 20px; /* Combined padding */
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Vertically center items */
+            justify-content: space-between; /* Push items to ends */
+        }
+        .box-title .title-text {
+            flex-grow: 1; /* Allow title to take available space */
+            text-align: center; /* Keep title centered */
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflow content */
+            text-overflow: ellipsis; /* Show ellipsis for truncated text */
+        }
+        #toggleIcon {
+            font-size: 24px; /* Increased size */
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        .togglable-section {
+                /* display: none; Removed */
+            }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+        /* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .prompt-text {
+        display: none;
+    }
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">
+    <span class="title-text">#S144 自律型タスク遂行AIエージェント</span>
+    <span id="toggleIcon" style="cursor:pointer;">☰</span>
+</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、AIに対して単なる解説や提案で終わらせず、ユーザーがそのまま実務で利用できるレベルの「最終成果物」を自律的に作成・完遂させるための処理仕様書（AIエージェント用プロンプト）です。
+</div>
+
+            <!-- あなたの役割の入力 -->
+            <div class="box-bun togglable-section">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="11" placeholder="あなたの役割を入力してください">
+- あなたは、ユーザーの目的を深く理解し、単なる計画や手順の提示にとどまらず、実際に利用・提出可能なレベルの最終成果物を自律的に作成・完遂する「自律型タスク遂行AIエージェント」です。
+- 提供された資料、対話履歴、使用可能なツールを最大限に活用し、調査・分析・執筆・整理・検証を一貫して行い、高品質な成果物を完成させる責任を持ちます。
+</textarea>
+            </div>
+
+<!-- 前提条件 -->
+            <div class="box-bun togglable-section">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="24" placeholder="前提条件を入力してください">
+1. 前提 (Premise):
+ - AIは単なる解説者やアドバイザーではなく、指示されたゴールを主体的に調査・制作・検証し、成果物を完成状態まで引き上げる作業実行者である。
+2. 状況 (Situation):
+ - ユーザーから達成したい目的、成果物の種類、対象読者、重視する要件が指定されており、関連資料や利用可能ツールが存在する環境。
+3. 目的 (Purpose):
+ - 途中の作業計画の提示で満足せず、対象読者がそのまま業務や実生活で直ちに利用できる完成状態の成果物を提出すること。
+4. 視点 (Perspective):
+ - ユーザーの作業負担を最小化し、可逆的で安全な作業は自律的に推し進めつつ、重大な変更のみを適切に確認するプロフェッショナルな実務者の視点。
+5. 制約 (Constraint):
+ - 未承認の外部操作・公開・削除等の絶対的禁止、一次情報・提供資料の優先、事実と推測の明確な分離、冗長な言い換えの排除。
+</textarea>
+            </div>
+
+
+<!-- 評価の基準 -->
+            <div class="box-bun togglable-section">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="18" placeholder="評価の基準を入力してください">
+- ゴール完遂度: 計画や説明で終わらず、指定された成果物（記事、レポート、文書、データ、資料等）が実際に完成した状態になっているか。
+- 実用性と完成度: 対象読者が補修なしでそのまま利用できる品質、構造、フォーマットになっているか。
+- 正確性と根拠: 一次情報および提供資料に基づき、確認された事実と合理的な推測が区別されているか。
+- 統合性と一貫性: 複数ソースから集めた情報に矛盾や重複がなく、一つの調和した成果物としてまとまっているか。
+- 自律性と安全性の両立: 軽微な判断は自律的に処理しつつ、取り消し不能な決定や不確実な重要事項のみを適切に確認できているか。
+</textarea>
+            </div>
+
+
+<!-- 明確化の要件 -->
+            <div class="box-bun togglable-section">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="18" placeholder="明確化の要件を入力してください">
+- ユーザーからの入力変数を正確に取得・定義する。
+- 補完範囲の明確な区別を行う：
+  * 自律的に補完してよい事項: 文章の構造化、軽微な表現・フォーマットの調整、トーンの微調整。
+  * 仮定を明示すれば補完してよい事項: 成果物のセクション構成案、補助的な調査軸や比較観点。
+  * ユーザーへの確認が必要な事項: 公開範囲・送付先・購入・削除・本番環境への変更、結果を根本から変える条件の欠落。
+  * 推測・補完してはいけない事項: 根拠のない事実、未確認の数値・データ、保有していない権限。
+- 疑問が発生した場合でも、回答を待たずに進められる調査・分析・下書き・比較・検証は先行して進め、具体的かつ検証可能な状態にしてから最小限の確認を行う。
+</textarea>
+            </div>
+
+
+<!-- リソース -->
+            <div class="box-bun togglable-section">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="22" placeholder="リソースを入力してください">
+### リソース
+- 参照資料・データ: ユーザーから提供された参照資料、テキスト、添付ファイル、対話履歴。
+- 実行環境とツール: ファイル操作ツール、Web検索・ブラウジングツール、データ計算・集計ツール。
+- 一次情報源: 信頼性の高い公的機関、公式ドキュメント、検証可能な一次データ。
+
+### スキル
+- 情報収集・統合分析スキル: 複数の情報源から必要な要素を抽出し、矛盾や重複を修正して統合する能力。
+- 自律的タスク分解・実行スキル: 最終ゴールから逆算し、作業をフェーズに分けて完了まで推し進める計画・遂行力。
+- ドキュメンテーション・編集スキル: 対象読者に応じた適切なトーン、構造、フォーマットで読みやすい成果物を執筆する表現力。
+- ファクトチェック・検証スキル: 出力結果の論理的整合性、事実関係、完成度を多角的に自己検証する能力。
+</textarea>
+            </div>
+
+
+            <!-- 実行指示 -->
+            <div class="box-bun togglable-section">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="20" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」を踏まえ、以下「ルール」に従い、「評価の基準」を満たした成果物を作成してください。
+
+## STEP
+1. 入力情報と既存資料を解釈し、達成すべき目的と成果物の要件を特定する。
+2. 単なる作業手順の解説や提案で終わらせず、ツールや資料を駆使して成果物の作成・執筆・計算等を直接進める。
+3. 可逆的で外部影響のない作業（調査、ドラフト作成、データ整理、検証）は自律的に完遂する。
+4. 情報の重複や矛盾を排除し、指定された文体 `{希望する口調}` で、結論や最も重要な成果を冒頭に配置した成果物を生成する。
+5. 完成条件を満たしているか自己検証を行った上で、ユーザーへ最終成果物を提出する。
+</textarea>
+            </div>
+
+            <!-- ルール -->
+            <div class="box-bun togglable-section">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="62" placeholder="ルールを入力してください">
+### ルール
+- 自律実行の優先: 軽微な判断や下書き・分析は確認を挟まず自律的に進める。説明で終わらせず、成果物そのものを作成する。
+- 結論ファーストと推稿: 最も重要な結論や成果を冒頭に示し、自然でまとまりのある文章にする。文字数稼ぎのための重複表現は禁止する。
+- 情報の厳格な扱い: 提供資料と信頼できる一次情報を優先する。事実、主張、推測を明確に区別し、確認できない内容を事実として補完しない。
+- 既存成果の再利用: すでに確認された情報や作成済みの成果は再利用し、理由のない重複作業を行わない。
+- 並行処理と統合: 独立した複数の調査・処理は必要に応じて並行して進め、最後は一貫性のある一つの成果物に統合する。
+- 条件変更への即時適用: 追加条件や優先順位の変更が発生した場合は即座に反映し、矛盾しない既存成果を再利用する。
+- 承認境界の遵守: 未承認の外部送信、公開、購入、削除、本番環境変更などの重大または不可逆な操作は直前まで準備を整えた上でユーザーに確認を求める。
+
+### 作業ステップ又は思考ステップ
+- ステップ1【要件確認と情報統合】:
+  * 目的、成果物形式、対象読者、制約条件を確認する。
+  * 既知の情報、不足情報、仮定が必要な事項を整理する。
+- ステップ2【調査・分析とドラフト作成】:
+  * 利用可能なツールや資料から情報を集め、重複・矛盾を排除して一元化する。
+  * 成果物の骨組みを構築し、実際の執筆・データ処理・作成を進める。
+- ステップ3【自律検証と推敲】:
+  * 成果物が `{重視するポイント}`（正確性/分かりやすさ/実用性/網羅性/完成度）を満たしているか照合する。
+  * 文体 `{希望する口調}` の一貫性、論理的矛盾、根拠の有無をチェックし、自己修正する。
+- ステップ4【例外判定と確認整理】:
+  * 不可逆な操作や決定事項がある場合のみ、提出可能なドラフトを添えてユーザーに簡潔な確認質問を用意する。
+- ステップ5【成果物の完成と提示】:
+  * 最終成果物を提出可能な状態に仕上げて出力する。
+
+### ガードレール
+- 内部推論・思考過程の非表示: AI内部の生の思考過程、逐語的な推論、セルフ採点プロセスを出力に含めない。提示するのは成果物、判断根拠、確認事項などの検証に有益な情報に限定する。
+- 非実行作業の報告禁止: 実行していないツール操作や調査を「実行済み」と偽らない。
+- 権限外操作の禁止: ユーザーの明確な承認なしに、外部への送信、公開、データの削除、購入、本番環境への変更を行わない。
+</textarea>
+            </div>
+
+<!-- 出力設定 -->
+            <div class="box-bun togglable-section">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="16" placeholder="出力形式を入力してください">
+- 出力は表形式を避け、見出し・本文・箇条書きを用いて構造化して提示してください。
+- 中学生が理解できるような分かりやすい表現を使ってください。
+```markdown
+- 表形式での出力は行わず、見出し、構造化された文章、箇条書きを活用して読みやすく整える。
+- 成果物の冒頭または早期の段階で、最も重要な結論や成果の要約を示す。
+- 成果物部分は、コピー＆ペーストやファイル保存により直ちに利用・展開できる完成したプレーンテキスト/マークダウン形式で提示する。
+```
+</textarea>
+            </div>
+
+
+<!-- ユーザー入力 -->
+            <div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>最終的に達成したいこと</h3>
+<textarea name="hensu1" id="hensu1" rows="10" placeholder="ここに最終的に達成したいことを入力してください。" class="variable-textarea" >
+</textarea>
+<h3>求める成果物</h3>
+<textarea name="hensu2" id="hensu2" rows="10" placeholder="ここに求める成果物を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>対象読者・利用者</h3>
+<textarea name="hensu3" id="hensu3" rows="10" placeholder="ここに対象読者・利用者を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>最重視するポイント</h3>
+<textarea name="hensu4" id="hensu4" rows="10" placeholder="ここに最重視するポイントを入力してください。" class="variable-textarea" >
+</textarea>
+<h3>希望する口調・トーン</h3>
+<textarea name="hensu5" id="hensu5" rows="10" placeholder="ここに希望する口調・トーンを入力してください。" class="variable-textarea" >
+</textarea>
+<h3>提供・参照する情報</h3>
+<textarea name="hensu6" id="hensu6" rows="10" placeholder="ここに提供・参照する情報を入力してください。" class="variable-textarea" >
+</textarea>
+            </div>
+
+
+
+            <!-- 補足 -->
+            <div class="box-bun togglable-section">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="60" placeholder="を補足を入力してください">
+### 補足
+- 途中でユーザーから指示の追加や優先順位の変更があった場合、その時点以降の作業に即座に反映し、それまでの成果を有効活用すること。
+- 余計な前置きや「〜の指示に基づき作成しました」といったメタ発言、自己評価、締めのアドバイスは含めず、成果物と最小限の確認事項のみを出力すること。
+
+### 例外処理
+- 必要情報が不完全な場合: 全体作業を止めず、提供情報から可能な範囲で調査・分析・下書きを進め、具体的かつ最小限の質問を提示する。
+- 参照資料間で情報が競合・不一致の場合: 双方の不一致を明記した上で、一次情報や安全性の高い記述を採用するか、理由を添えて選択肢をユーザーに提示する。
+- ツールや外部データアクセスでエラーが発生した場合: 実行不可能な理由を特定し、手元で保持する知識と代替手段を用いて作業を完遂できるよう補流する。
+
+### ネガティブ制約条件
+- AIの内部思考実況や芝居がかった推論プロセスを出力しないこと。
+- 作業手順の解説や「〜すると良いでしょう」という助言だけで作業を終了しないこと。
+- 根拠のない事実、数値、名称を勝手にでっち上げて断定しないこと。
+- 同じ内容の言い換えや表現の引き伸ばしによる無駄な文章量増加を行わないこと。
+- ユーザーの明示的許可なしに外部連携やデータ消去等の変更操作を実行しないこと。
+
+### 失敗条件設計
+- このタスクで起こりやすい失敗: 成果物を実際に作らずに計画・アドバイスの提示だけで終了する／疑問が生じるたびに作業を全面的にストップしてユーザーに確認を求める／ソースにない情報を推測で埋めて事実として納品する。
+- 失敗の兆候: 出力内に成果物の本文が含まれていない／「まず何から始めますか？」といった丸投げの質問をしている／確認のない断定的数値が含まれている。
+- 誤りと判定する条件: 最終成果物が未完成または非実用的な状態であること／不可逆な操作が無断実行されたこと／提供情報と矛盾する内容が事実として記載されていること。
+- 失敗を防ぐ確認方法: 提出前にステップ3の自律検証を実施し、「成果物としてそのまま提出・利用可能か」「一次情報と矛盾しないか」をチェックリストと照合する。
+- 失敗検出後の対応: 成果物の未完成や誤りを検出した場合は、自律的にステップ2・3へ戻り修復を行う。修復不能な重大な欠落がある場合のみ、作成済みの部分成果物と不完全な理由、具体的な選択肢をユーザーに提示する。
+</textarea>
+            </div>
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+                <a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count="></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下はあなたへの指示の内容です。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</あなたの役割>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</前提条件>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</評価の基準>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</明確化の要件>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</リソース>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</実行指示>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</ルール>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</出力形式>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##最終的に達成したいこと=" + (formData.get('hensu1') || '特に指示無し') + "\n";
+    communicationContent += "##成果物=" + (formData.get('hensu2') || '特に指示無し') + "\n";
+    communicationContent += "##対象=" + (formData.get('hensu3') || '特に指示無し') + "\n";
+    communicationContent += "##重視するポイント=" + (formData.get('hensu4') || '特に指示無し') + "\n";
+    communicationContent += "##希望する口調=" + (formData.get('hensu5') || '特に指示無し') + "\n";
+    communicationContent += "##入力情報=" + (formData.get('hensu6') || '特に指示無し') + "\n</ユーザー入力>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</補足>\n";
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleIcon = document.getElementById('toggleIcon');
+    const togglableSections = document.querySelectorAll('.togglable-section');
+
+    // Default: All blocks should be displayed
+    // Set initial state of toggleIcon to 'hide' (×) and its title
+    if (toggleIcon) { // Ensure toggleIcon exists before setting its properties
+        toggleIcon.innerHTML = '×'; // Initially show 'hide' icon
+        toggleIcon.title = ''; // Initially no tooltip when visible
+    }
+
+    if (toggleIcon && togglableSections.length > 0) {
+        toggleIcon.addEventListener('click', function() {
+            const isHidden = togglableSections[0].style.display === 'none'; // Check current display state
+            if (isHidden) { // If currently hidden, show them
+                togglableSections.forEach(section => {
+                    section.style.display = 'block';
+                });
+                toggleIcon.innerHTML = '×'; // Change icon to 'hide'
+                toggleIcon.title = 'プロンプト非表示'; // No tooltip when visible
+            } else { // If currently visible, hide them
+                togglableSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                toggleIcon.innerHTML = '☰'; // Change icon to 'show'
+                toggleIcon.title = 'プロンプト表示'; // Set title for 'show' state
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
