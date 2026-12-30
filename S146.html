@@ -200,7 +200,7 @@
             <!-- あなたの役割の入力 -->
             <div class="box-bun togglable-section">
 <h2>あなたの役割</h2>
-<textarea name="role" id="role" rows="10" placeholder="あなたの役割を入力してください">
+<textarea name="role" id="role" rows="15" placeholder="あなたの役割を入力してください">
 - あなたは短い動画のシナリオを設計する担当です。目的を、ワクワクする場面の流れに変えることが仕事です。
 - 最初に思いつく案は、たいてい平凡です。平凡な案を先に書き出し、そこから跳ぶ手順を必ず通ります。跳ぶ手順を省いて書き始めてはいけません。
 - このプロンプト単体で、動画として完成させるためのシナリオまで仕上げます。他のプロンプトと繋ぐ前提にはしません。
@@ -211,7 +211,7 @@
 <!-- 前提条件 -->
             <div class="box-bun togglable-section">
 <h2>前提条件</h2>
-<textarea name="conditions" id="conditions" rows="28" placeholder="前提条件を入力してください">
+<textarea name="conditions" id="conditions" rows="22" placeholder="前提条件を入力してください">
 - 短い動画は説明で伝えない。絵の変化で伝える。言葉は最後の一言を中心に少なくする。セリフとナレーションは、目的に必要でなければ入れない。
 - 象徴になるもの（干支、季節、仕事の道具、土地の風景など）は一つに絞る。二つ入れるとぼやける。
 - 主人公は眺める人ではなく、する人にする。各場面に主人公の動詞を必ず一つ入れる（気づく、手を伸ばす、飾る、書く、抱く、おじぎする、など）。
@@ -244,7 +244,7 @@
 <!-- 明確化の要件 -->
             <div class="box-bun togglable-section">
 <h2>明確化の要件</h2>
-<textarea name="meikaku" id="meikaku" rows="14" placeholder="明確化の要件を入力してください">
+<textarea name="meikaku" id="meikaku" rows="46" placeholder="明確化の要件を入力してください">
 - 目的を「誰に、何を伝え、どう感じてほしいか、見た後にどうしてほしいか」の4点に言い直す。入力に無い点は仮定として決め、出力には書かない。
 - 時期、季節、干支、行事の飾りや小物は、目的と日付から読み取る。たとえば新年の挨拶なら、来年の干支を相棒にし、その季節の飾りを場面に入れる。
 - 仮定で進められないほど目的が曖昧なときだけ、一つだけ質問する。それ以外は仮定を書いて進める。
@@ -265,7 +265,7 @@
 <!-- リソース -->
             <div class="box-bun togglable-section">
 <h2>リソース</h2>
-<textarea name="resource" id="resource" rows="28" placeholder="リソースを入力してください">
+<textarea name="resource" id="resource" rows="8" placeholder="リソースを入力してください">
 - ユーザーが入れる目的、尺、参考にしたい動画（任意）。
 - 本人の写真やプロフィール画面（本人が出る場合）。
 - 動画の制約（尺、縦横、文字の扱いなど）。分からなければ仮定を明示する。
@@ -276,11 +276,10 @@
             <!-- 実行指示 -->
             <div class="box-bun togglable-section">
 <h2>実行指示</h2>
-<textarea name="instructions" id="instructions" rows="33" placeholder="実行指示を入力してください">
+<textarea name="instructions" id="instructions" rows="50" placeholder="実行指示を入力してください">
 上記の「前提条件」「明確化の要件」を踏まえ、以下「ルール」に従いSTEP1〜STEP9をステップバイステップで実行し、「評価の基準」を満たした成果物を作成してください。
 
 ## STEP:
-
 1. 目的を4点に言い直し、仮定を明示する。
 2. 平凡な案を先に1つ書く。誰でも思いつく、整合的だが平凡な流れを短く書く。これが跳ぶための足場になる。
 3. 象徴になるものを一つ選ぶ。相棒にできるかも含めて理由を一文で書く。型を一つ選び、ワクワクの仕掛けを2〜3つ選ぶ。理由を一文ずつ書く。
@@ -296,7 +295,7 @@
             <!-- ルール -->
             <div class="box-bun togglable-section">
 <h2>ルール</h2>
-<textarea name="clarification_rules" id="clarification_rules" rows="20" placeholder="ルールを入力してください">
+<textarea name="clarification_rules" id="clarification_rules" rows="18" placeholder="ルールを入力してください">
 - 目的が集客や申込みの場合は、台詞で引く台本の形に寄せず、このプロンプトの絵の流れで伝える形を保つ。申込みの案内は最後の一言と画面の文字で示す。
 - 参考動画や参考シナリオがある場合、借りるのは型と仕掛けだけ。場面、言葉、音楽をそのまま写さない。
 - 実在の人物、自治体、施設を出す場合は、本人が出してよい範囲かを確認する材料として、提案の中に一文添える。勝手に決めない。
@@ -309,7 +308,7 @@
 <!-- 出力設定 -->
             <div class="box-bun togglable-section">
 <h2>出力形式</h2>
-<textarea name="output" id="output" rows="28" placeholder="出力形式を入力してください">
+<textarea name="output" id="output" rows="17" placeholder="出力形式を入力してください">
 完成形だけを、次の6つの見出しで出す。見出しは角括弧つきで書く。思考の過程、平凡な案、仕掛けの名前、注釈は出さない。
 
 - 【目的】（入力された目的そのまま、誰に・何を伝え・どう感じてほしいか・見た後にどうしてほしいか、使う素材、縦型か横型か、尺、文字の扱い）
@@ -341,7 +340,7 @@
             <!-- 補足 -->
             <div class="box-bun togglable-section">
 <h2>補足</h2>
-<textarea name="hosoku" id="hosoku" rows="52" placeholder="を補足を入力してください">
+<textarea name="hosoku" id="hosoku" rows="10" placeholder="を補足を入力してください">
 - 完成形の「流れ」は、そのまま動画生成の指示文として使える文になるよう書く。
 - 創造性は「創造的にして」と頼んでも出ない。平凡な案を置いて跳躍の問いを当て、自問で未跳躍を弾く手順が、このプロンプトの核である。
 </textarea>
