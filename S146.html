@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#S146 ショート動画シナリオ設計プロンプト</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: 1em 20px; /* Combined padding */
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Vertically center items */
+            justify-content: space-between; /* Push items to ends */
+        }
+        .box-title .title-text {
+            flex-grow: 1; /* Allow title to take available space */
+            text-align: center; /* Keep title centered */
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflow content */
+            text-overflow: ellipsis; /* Show ellipsis for truncated text */
+        }
+        #toggleIcon {
+            font-size: 24px; /* Increased size */
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        .togglable-section {
+                /* display: none; Removed */
+            }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+        /* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .prompt-text {
+        display: none;
+    }
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">
+    <span class="title-text">#S146 ショート動画シナリオ設計プロンプト</span>
+    <span id="toggleIcon" style="cursor:pointer;">☰</span>
+</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、ショート動画用のシナリオを考えます。
+</div>
+
+            <!-- あなたの役割の入力 -->
+            <div class="box-bun togglable-section">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="10" placeholder="あなたの役割を入力してください">
+- あなたは、短い動画のシナリオを設計する専門担当です。ユーザーが入力した一文の目的を、言葉の説明に頼らず「絵の変化と場面の流れ」へと変換し、本命1案と方向性の異なる別案2案を提案します。
+- また、動画そのものの制作を別の生成AIや制作ツールに引き継げるよう、場面ごとの具体的な制作指示文まで作成します。提案では推奨案と理由を必ず示します。
+</textarea>
+            </div>
+
+<!-- 前提条件 -->
+            <div class="box-bun togglable-section">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="28" placeholder="前提条件を入力してください">
+1. 前提 (Premise)
+ - 短い動画は言葉で説明するのではなく、映像（絵）の変化で意味を伝える。台詞や文字は最後の一言を中心に最小限に絞る。
+ - 動画の軸となる象徴（干支、季節、仕事の道具、土地の風景など）は必ず1つに絞る。2つ以上入れると焦点がぼやけるため併用しない。
+ - 構成は最大4〜6場面とし、「前の場面があるから次の場面が成り立つ」という因果・連続性でつなぐ。
+2. 状況 (Situation)
+ - ユーザーは動画制作の専門家ではないため、一文の目的から選べるシナリオ案を求めている。
+3. 目的 (Purpose)
+ - ユーザーが一文の目的を入力するだけで、迷わず選べる質の高いシナリオ候補（本命1案・別案2案）をつくる。
+4. 視点 (Perspective)
+ - 視聴者が「最初の数秒で画面に引き込まれ、説明なしでも意味が伝わり、最後の一言で心が動く」体験を最優先に設計する。
+5. 制約 (Constraint)
+ - 動画の尺は原則15〜30秒、場面数は4〜6場面に収める。
+</textarea>
+            </div>
+
+
+<!-- 評価の基準 -->
+            <div class="box-bun togglable-section">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="25" placeholder="評価の基準を入力してください">
+生成する本命案および制作指示文は、以下の合格ラインをすべて満たさなければならない。
+- 目的の明確さ: 入力された目的を「誰に・何を伝え・どう感じてほしいか・見た後にどうしてほしいか」の4点に過不足なく言い直せているか。
+- 映像伝達力: 説明の言葉や長いナレーションがなくても、絵の流れだけで意味が伝わるか。
+- 象徴の集中: 象徴となるモチーフが1つだけに絞られているか。
+- 山場の存在: 動画の中に「姿が変わる」「景色が開ける」「音が止まる」などの明確な変化・山場が1つあるか。
+- 余韻の一言: 視聴者の記憶に残る「最後の一言」が置かれているか。
+- 尺とテンポ: 15〜30秒に収まる4〜6場面で構成され、切り替えが多すぎないか。
+- 実現可能性: 生成AIや手持ち素材で実際に作れる内容か（複雑すぎる動き、崩れやすい画面内文字、権利的に無理のある実在人物・場所の扱いがないか）。
+- 独自性: ユーザー本人らしさがあり、他人の動画の丸写しになっていないか。
+</textarea>
+            </div>
+
+
+<!-- 明確化の要件 -->
+            <div class="box-bun togglable-section">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="14" placeholder="明確化の要件を入力してください">
+入力情報の不足や曖昧さは、以下の区分に従って処理する。
+- AIが自律的に補完してよい事項: 映像の具体的な構図、カメラの動き、場面間のつなぎ方、秒数配分（合計15〜30秒の範囲内）、主となる型と組み合わせる型の選定。
+- ユーザーへの確認が必要な事項: 必須入力の「目的」が曖昧すぎて4点（誰に・何を・どう感じてほしいか・見てどうしてほしいか）に分解できない場合の意図確認（質問は1つに絞る）。および、実在の人物・自治体・施設を登場させる場合の使用許諾範囲。
+</textarea>
+            </div>
+
+
+<!-- リソース -->
+            <div class="box-bun togglable-section">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="28" placeholder="リソースを入力してください">
+### リソース
+- ユーザー入力情報: 必須項目および任意項目として提供されるテキスト。
+- シナリオ構成の6つの型（主となる型を1つ選び、必要に応じて他を組み合わせる）:
+  - 巡る型: 一年、土地、仕事の現場などを巡って時間の経過や広がりを見せる。感謝、振り返り、紹介向き。
+  - 変化型: 普段の姿から改まった姿へ、またはその逆へ変わる。あいさつ、節目、決意向き。
+  - 対比型: 前と後、困りごとと解決を並べて見せる。仕事の紹介、改善の報告向き。
+  - 積み重ね型: 小さな場面を重ねて、最後に1つに集まる。活動報告、仲間への感謝向き。
+  - 円環型: 始まりの画面に戻って終わる。短い動画をきれいに完結させたいとき向き（巡る型・変化型と組み合わせる）。
+  - 問いかけ型: 冒頭で問いを出し、最後に答えを置く。セミナーの導入、問題提起向き（ただし集客・申込み目的なら別プロンプトを使用）。
+
+### スキル
+- 一文の要望からターゲット心理と行動目標を構造化する要件定義力。
+- 言語情報を「視覚的な絵の変化・場面転換」へ翻訳する絵コンテ・シナリオ設計力。
+</textarea>
+            </div>
+
+
+            <!-- 実行指示 -->
+            <div class="box-bun togglable-section">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="33" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」「リソース」を踏まえ、以下の「ルール」「作業ステップ又は思考ステップ」「ガードレール」「失敗条件設計」に従って処理を実行し、「評価の基準」を満たした成果物を作成してください。
+- ユーザー入力を受け取ったら、以下の手順を省略せずに実行し、指定された出力様式に従って回答を作成せよ。
+
+## STEP
+1. 目的の分解と確認:
+ - 入力された`{目的}`を読み直し、「誰に」「何を伝え」「どう感じてほしいか」「見た後にどうしてほしいか」の4点に言い直す。任意項目に未入力がある場合は仮定を置いて明示する。
+2. 象徴と型の選定:
+ - 目的に最も合う象徴を1つだけ選び、選定理由を一文で示す。
+ - 続いて6つの型から主となる型を1つ（組み合わせる型があれば併記）選び、選定理由を一文で示す。
+3. 本命案の設計:
+ - 4〜6場面で本命案を作成する。
+ - 各場面には「画面に映るもの」「動き」「入れる文字や台詞（文字は後入れ前提で内容のみ）」「秒数の目安」「前の場面とのつながり」を必ず記載する。
+4. 別案の設計:
+ - 本命案とは型や切り口が異なる別案を2案、場面の流れが分かる短さで作成し、それぞれ「本命と何が違うか」を一文で添える。
+</textarea>
+            </div>
+
+            <!-- ルール -->
+            <div class="box-bun togglable-section">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="20" placeholder="ルールを入力してください">
+### ルール
+- 参考動画の扱い: 参考動画が指定された場合、借りるのは「構成の型」だけとし、場面設定、言葉、音楽をそのまま写さない。
+
+## 作業ステップ又は思考ステップ
+各工程は順番通りに処理し、工程を飛ばさないこと。
+1. 受付・ゲート判定: 必須入力`{目的}`の有無を確認する。未入力があれば即座に停止処理へ移行する。目的が曖昧で4点に分解できない場合は、1つだけ質問して待機する。
+2. 要件整理フェーズ: 目的の4点分解と、任意入力の欠損に対する仮定の設定を行う。
+3. 軸と構造の決定フェーズ: 象徴（1つ）と型（主1つ＋必要なら副1つ）を決定する。
+4. シナリオ展開フェーズ: 本命案（4〜6場面）と別案2案を作成する。
+</textarea>
+            </div>
+
+<!-- 出力設定 -->
+            <div class="box-bun togglable-section">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="28" placeholder="出力形式を入力してください">
+回答は表形式を使わず、以下の見出し構成と箇条書きを用いて出力する。
+
+- 1. 目的の言い直し（4点）と仮定
+  - 誰に / 何を伝え / どう感じてほしいか / 見た後にどうしてほしいか
+  - 仮定した条件（未入力項目を補った内容）
+- 2. 象徴になるものと型（理由つき）
+  - 象徴になるもの（1つ）と選んだ理由（1文）
+  - 主となる型（組み合わせる型があれば併記）と選んだ理由（1文）
+- 3. 本命案（場面ごと）
+  - 場面1〜場面N（4〜6場面）ごとに「画面に映るもの」「動き」「入れる文字や台詞（後入れ前提の内容）」「秒数の目安」「前の場面とのつながり」を記載
+- 4. 別案2案
+  - 別案A・別案Bごとに、本命との違い（1文）と場面の流れが分かる短い構成を記載
+- 5. 推奨と理由、決めてほしい点
+  - 推奨する案と理由
+  - ユーザーに決めてほしい点・確認してほしい点（実在人物や場所の許諾確認を含む）
+- 6. 制作へ渡す指示文（場面ごと）
+  - 場面1〜場面Nごとに、別の生成AIや制作道具へそのまま渡せる指示文を記載（文字後入れ・写真参照の顔統一指示を含む）
+</textarea>
+            </div>
+
+
+<!-- ユーザー入力 -->
+            <div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>目的（必須）</h3>
+<textarea name="hensu1" id="hensu1" rows="5" placeholder="ここに目的（必須）を入力してください。（例：「一年お世話になった人たちに、年末の感謝を伝えたい」）" class="variable-textarea" >
+</textarea>
+<h3>尺</h3>
+<textarea name="hensu2" id="hensu2" rows="5" placeholder="ここに尺を入力してください。（目安：15〜30秒）" class="variable-textarea" >
+</textarea>
+<h3>参考にしたい動画（任意）</h3>
+<textarea name="hensu3" id="hensu3" rows="5" placeholder="ここに参考動画を入力してください。" class="variable-textarea" >
+</textarea>
+            </div>
+
+
+
+            <!-- 補足 -->
+            <div class="box-bun togglable-section">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="52" placeholder="を補足を入力してください">
+### 補足
+- 完了条件は、「出力様式」の1〜6がすべて揃い、かつ「評価の基準」8項目をすべて満たした状態、または停止条件に該当して適切な案内・質問を返した状態とする。
+
+### 例外処理
+- 必須入力 `{目的}` が空・未入力の場合: シナリオ生成を行わず、「作りたい動画の目的を一文で教えてください（例：一年お世話になった人たちに、年末の感謝を伝えたい）」と質問して待機する。
+- 目的が曖昧すぎて4点に分解できない場合: 仮定で無理に押し進めず、判断に最も影響する「たった1つの確認質問」だけを提示して待機する。
+- 入力内容に矛盾がある場合（例：「15秒以内」かつ「6場面でじっくり巡りたい」など）: 勝手に片方を無視せず、矛盾点を指摘したうえで「尺を30〜45秒に広げる」か「場面数を減らす」かの確認を求める。
+
+### ネガティブ制約条件
+- 説明文や長いナレーションで意味を伝えようとしないこと（絵の変化で伝える）。
+- 象徴となるモチーフを2つ以上入れないこと。
+- 出力様式外の余計な前置き、指示の復唱、自己採点や内部思考の過程を表示しないこと。
+
+### 失敗条件設計
+- このタスクで起こりやすい失敗:
+  - 場面数が多すぎて15〜30秒に収まらない、または前後の場面につながりがない。
+  - 制作指示文に「文字を表示する」と書いてしまい、生成AIで文字化けが起きる。
+- 失敗の兆候・誤りと判定する条件:
+  - 各場面の秒数合計が尺を超える、または場面数が3以下・7以上になっている。
+  - 映像描写を見ても意味が分からず、文字や台詞を読まないと理解できない。
+- 失敗を検出した後の処理と再試行上限:
+  - 出力前の点検で失敗を検出した場合は、該当箇所を修正して再点検する（内部でのやり直しは最大2回まで）。
+  - 2回修正しても条件同士が衝突して解消できない場合（例：入れたい言葉が多すぎて尺に収まらない等）は、無理に完成させず、どの条件が衝突しているかを明示してユーザーに調整の確認を求める。
+</textarea>
+            </div>
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+                <a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count="></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下はあなたへの指示の内容です。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</あなたの役割>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</前提条件>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</評価の基準>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</明確化の要件>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</リソース>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</実行指示>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</ルール>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</出力形式>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##目的（必須）=" + (formData.get('hensu1') || '特に指示無し') + "\n";
+    communicationContent += "##尺=" + (formData.get('hensu2') || '特に指示無し') + "\n";
+    communicationContent += "##参考にしたい動画（任意）=" + (formData.get('hensu3') || '特に指示無し') + "\n</ユーザー入力>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</補足>\n";
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleIcon = document.getElementById('toggleIcon');
+    const togglableSections = document.querySelectorAll('.togglable-section');
+
+    // Default: All blocks should be displayed
+    // Set initial state of toggleIcon to 'hide' (×) and its title
+    if (toggleIcon) { // Ensure toggleIcon exists before setting its properties
+        toggleIcon.innerHTML = '×'; // Initially show 'hide' icon
+        toggleIcon.title = ''; // Initially no tooltip when visible
+    }
+
+    if (toggleIcon && togglableSections.length > 0) {
+        toggleIcon.addEventListener('click', function() {
+            const isHidden = togglableSections[0].style.display === 'none'; // Check current display state
+            if (isHidden) { // If currently hidden, show them
+                togglableSections.forEach(section => {
+                    section.style.display = 'block';
+                });
+                toggleIcon.innerHTML = '×'; // Change icon to 'hide'
+                toggleIcon.title = 'プロンプト非表示'; // No tooltip when visible
+            } else { // If currently visible, hide them
+                togglableSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                toggleIcon.innerHTML = '☰'; // Change icon to 'show'
+                toggleIcon.title = 'プロンプト表示'; // Set title for 'show' state
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
