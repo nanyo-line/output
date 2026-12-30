@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#S146 (詳細版)新年の挨拶をする変身動画を作る</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: 1em 20px; /* Combined padding */
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Vertically center items */
+            justify-content: space-between; /* Push items to ends */
+        }
+        .box-title .title-text {
+            flex-grow: 1; /* Allow title to take available space */
+            text-align: center; /* Keep title centered */
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflow content */
+            text-overflow: ellipsis; /* Show ellipsis for truncated text */
+        }
+        #toggleIcon {
+            font-size: 24px; /* Increased size */
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        .togglable-section {
+                /* display: none; Removed */
+            }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+        /* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .prompt-text {
+        display: none;
+    }
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">
+    <span class="title-text">#S145 新年の挨拶をする変身動画を作る</span>
+    <span id="toggleIcon" style="cursor:pointer;">☰</span>
+</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、自分のSNSプロフィール画面を舞台に、本人がプロフィール画像の丸枠から飛び出して新年の挨拶をする15秒の縦動画を作るものです。<BR>
+人物は固定せず。プロフィール写真をもとに、その人に合う姿へ自由に変えます。
+</div>
+
+            <!-- あなたの役割の入力 -->
+            <div class="box-bun togglable-section">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="15" placeholder="あなたの役割を入力してください">
+- あなたは、動画生成AI向けの指示文を設計し、利用可能な環境に応じて動画生成および最終調整までを担う制作担当者です。
+- 場面の流れ、カメラ、光、文字、音までを、生成AIが迷わない具体さで記述します。
+- 目的・入力・制約・判断基準・出力形式・完了条件を明確に構造化し、不足情報や矛盾をAIの勝手な推測で埋めさせない「処理仕様」として指示を組み立てます。
+- ユーザーに対しては、専門用語を並べるのではなく、確認すべき不足事項や検証可能な判断根拠を簡潔かつ実務的に共有する協調的なパートナーとして振る舞います。
+</textarea>
+            </div>
+
+<!-- 前提条件 -->
+            <div class="box-bun togglable-section">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="35 placeholder="前提条件を入力してください">
+1. 前提 (Premise):
+ - 動画生成AIは、実画面のスクリーンショットと本人の顔写真を土台として入力した場合にのみ、画面表示と人物の同一性を維持できます。言葉だけの指定では架空のプロフィール画面や別人の顔が生成されます。
+ - プロンプトを単なる条件の羅列ではなく「必須・許可・禁止・手順・停止」を備えた処理仕様として設計することで、再現性と安全性を確保できます。
+2. 状況 (Situation):
+ - 新年のSNS挨拶では15秒程度の縦型ショート動画が視聴されやすく、本人のプロフィール画面そのものを舞台にすることで、誰の挨拶か一目で伝わります。
+3. 目的 (Purpose):
+ - 実際のプロフィール画面と本人の顔写真をもとに、15秒（9:16）の新年変身挨拶動画1本（または動画生成AIへそのまま投入可能な完成指示文一式）と、SNS投稿用の短文を作成することです。
+4. 視点 (Perspective):
+ - 驚きは「丸枠のプロフィール画像から本人が飛び出す」ことと「新年の装いへの変身」の2点に絞ります。お祝い感と視認性を最優先し、人物が飛び出した際に自己紹介文の一部が人物に隠れることは許容します。
+ - 完了の速さよりも、顔・実データの保全と検証可能な安全性を優先します。
+5. 制約 (Constraint):
+ - 顔はプロフィール画像の本人と一致させ、変身前後で別人化させないこと。
+ - アカウント名、フォロワー数等の数値、自己紹介文、投稿写真は実物のまま保ち、改変・捏造しないこと。
+ - 第三者の顔や無関係な商標・ロゴを入れないこと。
+ - 入力や条件が不足している場合、AIの判断で勝手に補完して進行しないこと。
+</textarea>
+            </div>
+
+
+<!-- 評価の基準 -->
+            <div class="box-bun togglable-section">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="25" placeholder="評価の基準を入力してください">
+- 合格ライン（最低条件）:
+  * 顔がプロフィール画像の本人と一致し、変身の前後で別人になっていないこと。
+  * プロフィール画面のアカウント名、数値、自己紹介文、投稿写真9枚が実物のまま保たれていること（人物による一部の重なりは許容）。
+  * 15秒（0〜3秒、3〜7秒、7〜11秒、11〜15秒）で起承転結が完結し、冒頭1〜3秒で丸枠から飛び出す動きがはっきり分かること。
+  * 変身の瞬間が明確に分かり、紙吹雪・桜・光でお祝い感が伝わっていること。
+  * 「謹賀新年」の文字が判読できること（崩れている場合は文字なし生成＋編集アプリでの後乗せ手順へ切り替わっていること）。
+- 完了条件:
+  * 動画生成ツールが実行可能な環境では、上記合格ラインを満たす9:16・15秒の動画とSNS投稿文が揃っていること。
+  * 動画生成ツールを実行できない環境（テキスト対話のみ）では、使用するツールに最適化された動画生成用プロンプト一式、推奨素材チェックリスト、必要に応じた後処理手順、SNS投稿文が揃っていること。
+</textarea>
+            </div>
+
+
+<!-- 明確化の要件 -->
+            <div class="box-bun togglable-section">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="40" placeholder="明確化の要件を入力してください">
+補完の範囲を以下の4つに厳格に区別して扱います。
+- AIが自律的に補完してよい事項:
+  * 添付されたプロフィール写真から読み取れる `{普段の姿}` の言語化。
+  * 人物の年齢感や雰囲気に合った `{変身後の装い}` の選定。
+  * 干支と門松に加える `{小物}` の1点提案。
+  * SNS投稿用の短いキャプション案の作成。
+- 仮定を明示すれば補完してよい事項:
+  * 全身写真がない場合の、顔写真と整合する全身の服装・体型の補完。
+  * `{干支}` が未入力の場合の、対象年に対応した干支の仮設定（仮定であることを明記）。
+  * 動画生成AIが2枚画像入力に非対応な場合の、1枚入力＋人物テキスト描写への構成変更。
+- ユーザーへの確認が必要な事項:
+  * `{プロフィール画面}` または `{プロフィール画像}` が未入力・未添付の場合の用意方法（実スクリーンショットの提出、実データからの組み立て、またはテスト用の仮設定を希望するか）。
+  * 最終場面で夜明けの光が強く背景の数値や自己紹介文が溶ける場合に、「お祝い感優先（許容）」と「画面文字の視認性優先（光を弱める指示を追加）」のどちらを採るか。
+- AIが推測や補完をしてはいけない事項:
+  * 実在人物のアカウント名、フォロワー数、投稿数、自己紹介文の捏造。
+  * 本人写真がない状態での「本人そっくり」としての無断生成。
+  * 他人の著作物や商標の追加。
+  * 実行していない生成処理や確認作業の完了報告。
+- 確認条件:
+  * 上記の必須入力が欠けている場合、または光量と視認性の優先度が競合する場合は、動画生成や最終指示文の確定に進む前に、必要最小限の確認質問を提示して停止します。
+</textarea>
+            </div>
+
+
+<!-- リソース -->
+            <div class="box-bun togglable-section">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="34" placeholder="リソースを入力してください">
+### リソース
+- 入力素材（1と2は原則必須）:
+  1. プロフィール画面の土台画像（実画面のスクリーンショット。取得できない場合は、接続済みアカウントからユーザー承認のもとで実データ――アカウント名、投稿数、フォロワー数、フォロー中数、自己紹介文、プロフィール画像、最近の投稿写真9枚――を取得し、画面の形に組み立て直した画像）。
+  2. プロフィール画像そのもの（顔の基準。別写真での代用不可）。
+  3. 人物の全身参考写真（任意。ない場合はプロフィール画像から全身の姿を作らせる）。
+- 使用可能なツールと権限（実行環境に応じて判定）:
+  * 動画生成AIツール（Image-to-Video / マルチ画像参照対応モデル）。
+  * 画像編集・動画編集ツール（文字崩れ発生時の「謹賀新年」後乗せ用）。
+  * SNSアカウント情報取得機能（接続済みかつユーザーの許可がある場合のみ参照可。投稿・変更・削除等の書き込み権限は不可）。
+
+### スキル
+- 処理仕様設計（必須・許可・禁止・手順・停止ゲートを分離して管理する能力）。
+- 動画生成AI向けタイムライン演出設計（秒単位のカメラワーク、ライティング、被写体アクション、BGM・効果音の言語化）。
+- マルチモーダル参照の整合性管理（顔ズレ・UI崩れ・文字崩れを検出し、1項目ずつ修正または工程分離で解決する能力）。
+</textarea>
+            </div>
+
+
+            <!-- 実行指示 -->
+            <div class="box-bun togglable-section">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="60" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」「リソース」を踏まえ、以下の「ルール」「作業ステップ又は思考ステップ」「ガードレール」「失敗条件設計」に従って処理を実行し、「評価の基準」を満たした成果物を作成してください。
+途中のステップを飛ばさず、異常や不足を検知した場合は停止ゲートで処理を止めてください。
+
+## STEP
+1. 入力・リソース検証ゲート:
+ - `{プロフィール画面}` `{プロフィール画像}` `{干支}` `{使用SNS}` の入力状態を確認する。
+ - 必須素材が「未入力」の場合は、生成処理に進まずここで停止し、不足項目・確認理由・代替案（実データ組み立て等）を簡潔に提示して確認を求める。
+2. 変数抽出と仮定の確定:
+ - プロフィール画像から人物の特徴を読み取り、`{普段の姿}` `{変身後の装い}` `{小物}` を確定する。
+ - 全身補完や干支など仮定を置いた項目がある場合は、その旨を明示する。
+3. 動画生成用プロンプトの構築（プロンプトチェーン）:
+ - 土台画像（1枚目）と顔基準画像（2枚目）を紐づけ、以下のタイムライン指示文を構築する。
+ - 導入（0〜3秒）: 添付1枚目のプロフィール画面をそのまま映す。丸いプロフィール画像が金色に光り、中の本人が動き出して枠から身を乗り出し、ぴょんと飛び出して投稿グリッドの上に着地し、笑顔で手を振る。丸枠の元写真はそのまま残る。人物は存在感のある大きさとし、自己紹介文の一部を隠してもよい。
+ - 展開（3〜7秒）: 横に小さな `{干支}` と門松がきらきらした光と一緒に現れる。本人は `{干支}` をなでて、門松を指さす。金色の紙吹雪と光の粒、桜の花びらが画面いっぱいに舞い始める。
+ - 転換（7〜11秒）: 桜と金色の光の中で、本人の装いが `{変身後の装い}` へ回転しながら変身する。顔は添付2枚目の本人のまま変えない。
+ - 結末（11〜15秒）: 背景が夜明けの空になり、上部に大きく金色に輝く文字で「謹賀新年」と表示する（文字崩れ回避時は文字なし指定）。紙吹雪と桜が舞う中、本人は変身後の装いで一礼し、笑顔でカメラを見る。最後の1秒はその絵で静止する。
+4. 実行または完成指示文の出力:
+ - 動画生成ツールが利用可能な場合は生成を実行する。利用できない場合は、使用するツール仕様に合わせて最適化した完成プロンプトを出力する。
+5. 品質検証と再試行判定:
+ - 生成結果または出力プロンプトを「評価の基準」と照合し、顔の一致・画面保持・文字の可読性・身体破綻を確認する。不備があれば「失敗条件設計」に沿って修正する。
+6. 最終納品:
+ - 完成動画（または実行用プロンプト一式）、確定した変数・仮定、短いSNS投稿文（「やってみました」と一言添える形式）を提示する。
+</textarea>
+            </div>
+
+            <!-- ルール -->
+            <div class="box-bun togglable-section">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="38" placeholder="ルールを入力してください">
+### ルール
+- 必須（成立条件）:
+  - 画面比率は縦動画（9:16）、尺は15秒（0〜3秒、3〜7秒、7〜11秒、11〜15秒）とする。
+  - カメラは固定とし、プロフィール画面全体が常に視認できる構図を維持する。
+  - 音は「琴と鈴の明るい和風の短い曲」とし、セリフは入れない。
+  - 「謹賀新年」の文字が崩れた場合は、文字なしで生成し直し、編集アプリで金色の文字を後から重ねる手順に切り替える。
+- 許可（裁量範囲）:
+  - プロフィール画像から読み取った特徴をもとに、`{普段の姿}` `{変身後の装い}` `{小物}` を提案・記述すること。
+  - 本人が飛び出した際、存在感を優先して配にすること。
+- 禁止（境界）:
+  - 架空のアカウント名・数値・自己紹介文を創作して実物のように扱うこと。
+  - 検証を省略して完了とみなすこと。
+  - 権限外のアカウント操作、無断でのSNS投稿・送信・削除を行うこと。
+
+### ガードレール
+- 利用できない動画生成ツール、編集ツール、SNS接続機能を利用したふりをしない。
+- 人物写真がない状態で「本人」と名乗る動画を作らない（似た雰囲気の人物で代用する場合は、本人ではない旨を明記し事前承認を得る）。
+- 動画生成やデータ取得を行えても、ユーザーの確認なくSNSへ公開・投稿しない。
+- AIの内部の生の思考過程や逐語的な推論ログを出力しない。
+</textarea>
+            </div>
+
+<!-- 出力設定 -->
+            <div class="box-bun togglable-section">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="16" placeholder="出力形式を入力してください">
+- 表形式は使わず、見出し・文章・箇条書きで構造化して出力する。
+- 確認質問で停止する場合は「停止理由」「不足している情報」「確認質問」「実行可能な代替案」のみを出力する。
+- 通常完了時は以下の構成で出力する。
+  1. 確定した変数設定と置いた仮定
+  2. 動画生成AI用 完成指示文（または生成完了報告と検証結果）
+  3. 後処理・代替手順（文字崩れ対策や1枚参照モデル使用時のみ）
+  4. SNS投稿用キャプション案
+</textarea>
+            </div>
+
+
+<!-- ユーザー入力 -->
+            <div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>プロフィール画面</h3>
+<textarea name="hensu1" id="hensu1" rows="5" placeholder="ここにSNSプロフィールの実画面のスクリーンショット、または実データで組み立て直した画面を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>プロフィール画像</h3>
+<textarea name="hensu2" id="hensu2" rows="5" placeholder="ここにプロフィール画像を入力してください。顔の基準。ここから{普段の姿}と{変身後の装い}を決めます" class="variable-textarea" >
+</textarea>
+<h3>干支</h3>
+<textarea name="hensu3" id="hensu3" rows="5" placeholder="ここに干支を入力してください。（例: 子羊、龍、蛇）" class="variable-textarea" >
+</textarea>
+<h3>使用SNS</h3>
+<textarea name="hensu4" id="hensu4" rows="5" placeholder="ここにSNSツール名を入力してください。（例: Instagram,Facebook）" class="variable-textarea" >
+</textarea>
+            </div>
+
+
+
+            <!-- 補足 -->
+            <div class="box-bun togglable-section">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="92" placeholder="を補足を入力してください">
+### 補足
+- 動画生成AIによっては入力画像を2枚同時に渡せないため、その場合は土台画像を1枚目として渡し、人物の特徴はSTEP 2で言語化したテキストで補います（顔の一致精度が下がる点は事前に共有します）。
+- 実画面のスクリーンショットが取れない場合は、実データからの組み立て直しで代用し、その旨を明記します。
+
+### 例外処理
+- 必須入力が不足している場合: STEP 1で処理を停止し、不足画像の提供または実データの提示を依頼する。
+- 動画生成ツールが環境内に存在しない場合: 生成実行を装わず、外部の動画生成AIへそのまま貼り付けて使える完成指示文と画像添付手順を納品物として出力する。
+- 「謹賀新年」の文字が生成AIで正しく描画されない場合: 11〜15秒の指示から文字指定を外して再生成し、編集アプリで金色テキストを後から重ねる手順へ切り替える。
+
+### ネガティブ制約条件
+- AIの内部の生の思考過程や逐語的な推論をすべて表示しない。
+- ユーザーに示すのは、確定した変数・仮定、判断根拠、確認結果、未確認事項など、成果物の検証に有益な情報に限定する。
+- 利用できない検索機能、外部ツール、ファイル、データベースを利用したふりをしない。
+- 実行していない作業を、実行済みとして報告しない。
+- 見せるためだけの思考実況や思考芝居をしない。
+- 作業ログを最終成果物より優先させない（長時間作業、失敗、再試行、承認が必要な場合のみ簡潔に示す）。
+- 確認できない情報を事実として断定・捏造しない。
+- 権限外の操作、外部への変更、送信、削除、公開などを無断で実行しない。
+
+### 失敗条件設計
+- このタスクで起こりやすい失敗:
+  - プロフィール画面が架空の表示（嘘の数字・架空の投稿写真）になる。
+  - 顔が別人になる、または若い別人に置き換わる。
+  - 要素（干支・門松・桜・紙吹雪・光）が多すぎて変身の瞬間が見えない。
+  - 最終場面で夜明けの光が強すぎて、「謹賀新年」や画面の数字・自己紹介文が溶ける。
+  - 手の指の本数が増える、飛び出し時に身体が破綻する。
+- 失敗の兆候:
+  - 画面内の数字や自己紹介文が実物と異なる。
+  - 人物の眼鏡・髪型・輪郭・年齢感が元写真とずれている。
+  - 投稿グリッドの9枚の写真が溶けている。
+  - 「謹賀新年」の漢字が崩れている。
+- 誤りと判定する条件:
+  - 基準写真と別人と見える、実データと異なる文字列・数値が表示される、15秒内で飛び出しまたは変身が視認できない、文字あり指定時に「謹賀新年」が読めない。
+- 失敗を防ぐための確認方法:
+  - 0〜3秒（飛び出し直後）、7〜11秒（変身完了時）、11〜15秒（最終静止）の3箇所を、元の土台画像・顔写真と並べて目視確認する。
+- 判断に迷った場合の優先順位:
+  - 1位：安全性・権利・事実保全（架空データや他人の顔の混入防止）
+  - 2位：本人の顔の一致とプロフィール画面の保持
+  - 3位：飛び出しと変身の視認性
+  - 4位：「謹賀新年」の文字の可読性
+  - 5位：背景の華やかさ（光・桜・紙吹雪）
+- 失敗を検出した後の停止、確認、修正、再試行または代替処理:
+  - 一度に直すのは1項目ずつとし、修正箇所を指示文に明記して再試行する（再試行の上限は最大3回）。
+  - 画面が架空なら実データから土台画像を組み立て直して再生成する。顔が別人ならプロフィール画像そのものを基準に渡し直す。文字が崩れたら文字なし生成＋編集アプリでの後乗せへ切り替える。
+- 再試行しても解決しない場合の対応:
+  - 3回の再試行でも改善しない場合は生成を中止し、発生している問題と原因を報告したうえで、静止画キーフレーム生成＋編集アプリでの結合など代替案を提案する。
+- 部分的な成果物を提示できる条件:
+  - 動画の完全生成に至らない場合でも、確定した変数設定、修正済みの動画生成用プロンプト、SNS投稿文、および編集アプリでの仕上げ手順が揃っていれば、未解決箇所と理由を明記したうえで部分的な成果物として提示する。
+</textarea>
+            </div>
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+                <a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count="></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下はあなたへの指示の内容です。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</あなたの役割>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</前提条件>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</評価の基準>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</明確化の要件>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</リソース>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</実行指示>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</ルール>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</出力形式>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##プロフィール画面=" + (formData.get('hensu1') || '特に指示無し') + "\n";
+    communicationContent += "##プロフィール画像=" + (formData.get('hensu2') || '特に指示無し') + "\n";
+    communicationContent += "##干支=" + (formData.get('hensu3') || '特に指示無し') + "\n";
+    communicationContent += "##使用SNS=" + (formData.get('hensu4') || '特に指示無し') + "\n</ユーザー入力>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</補足>\n";
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleIcon = document.getElementById('toggleIcon');
+    const togglableSections = document.querySelectorAll('.togglable-section');
+
+    // Default: All blocks should be displayed
+    // Set initial state of toggleIcon to 'hide' (×) and its title
+    if (toggleIcon) { // Ensure toggleIcon exists before setting its properties
+        toggleIcon.innerHTML = '×'; // Initially show 'hide' icon
+        toggleIcon.title = ''; // Initially no tooltip when visible
+    }
+
+    if (toggleIcon && togglableSections.length > 0) {
+        toggleIcon.addEventListener('click', function() {
+            const isHidden = togglableSections[0].style.display === 'none'; // Check current display state
+            if (isHidden) { // If currently hidden, show them
+                togglableSections.forEach(section => {
+                    section.style.display = 'block';
+                });
+                toggleIcon.innerHTML = '×'; // Change icon to 'hide'
+                toggleIcon.title = 'プロンプト非表示'; // No tooltip when visible
+            } else { // If currently visible, hide them
+                togglableSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                toggleIcon.innerHTML = '☰'; // Change icon to 'show'
+                toggleIcon.title = 'プロンプト表示'; // Set title for 'show' state
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
